@@ -17,9 +17,30 @@ import {
   Code2,
   GraduationCap,
   BriefcaseBusiness,
-  Menu
+  Menu,
+  Camera,
+  X
 } from 'lucide-react';
 import './styles.css';
+
+const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/AkashBadhautiya', icon: Code2 },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/badhautiyaakash', icon: BriefcaseBusiness },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=E_5Tpc4AAAAJ&hl=en', icon: GraduationCap },
+  { label: 'Medium', href: 'https://badhautiyaakash.medium.com/about', icon: FileText },
+  { label: 'Instagram', href: 'https://www.instagram.com/a.kashb/?hl=en', icon: Camera },
+];
+
+function SocialLinks({ className, includeEmail = false }) {
+  return (
+    <div className={className}>
+      {includeEmail && <a href="mailto:badhautiyaakash48@gmail.com"><Mail size={17} /> Email</a>}
+      {socialLinks.map(({ label, href, icon: Icon }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer"><Icon size={17} /> {label}</a>
+      ))}
+    </div>
+  );
+}
 
 const projects = [
   {
@@ -84,7 +105,7 @@ const reveal = {
 function SectionHead({ eyebrow, title, number }) {
   return (
     <div className="section-head">
-      <span className="eyebrow">{number} / {eyebrow}</span>
+      <span className="eyebrow">{eyebrow}</span>
       <h2>{title}</h2>
     </div>
   );
@@ -95,7 +116,7 @@ function App() {
 
   return (
     <div className="app">
-      <div className="grain" />
+      
 
       <header className="nav wrap">
         <a className="brand" href="#home">AB<span>.</span></a>
@@ -103,9 +124,9 @@ function App() {
         <button
           className="menu-btn"
           onClick={() => setMenu(!menu)}
-          aria-label="Toggle navigation"
+          aria-label="Toggle navigation" aria-expanded={menu}
         >
-          <Menu size={20} />
+          {menu ? <X size={22} /> : <Menu size={22} />}
         </button>
 
         <nav className={menu ? 'nav-links open' : 'nav-links'}>
@@ -118,7 +139,7 @@ function App() {
               {x}
             </a>
           ))}
-          <a className="nav-resume" href="/resume.pdf" target="_blank">
+          <a className="nav-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
             Resume <ArrowUpRight size={14} />
           </a>
         </nav>
@@ -129,7 +150,7 @@ function App() {
         <section className="hero wrap" id="home">
           <div className="hero-copy">
             <div className="status">
-              <span /> AVAILABLE FOR BUILDING WHAT'S NEXT
+              <span /> AI ENGINEER · INDIA
             </div>
 
             <p className="hero-kicker">HELLO, I'M</p>
@@ -140,9 +161,7 @@ function App() {
             </h1>
 
             <p className="hero-sub">
-              AI Engineer focused on building <em>intelligent systems</em> —
-              from language models and agentic workflows to practical machine
-              learning applications.
+              Building intelligent systems at the intersection of <em>language models, machine learning, and applied research.</em>
             </p>
 
             <div className="hero-actions">
@@ -154,42 +173,19 @@ function App() {
               </a>
             </div>
 
-            <div className="hero-social">
-              <a
-                href="https://github.com/AkashBadhautiya"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Code2 size={17} /> GitHub
-              </a>
-
-              <a
-                href="https://linkedin.com/in/badhautiyaakash"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <BriefcaseBusiness size={17} /> LinkedIn
-              </a>
-
-              <span><MapPin size={16} /> India</span>
-            </div>
+            <SocialLinks className="hero-social" />
           </div>
 
           <div className="hero-art">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-
-            <div className="core">
-              <BrainCircuit size={74} strokeWidth={1} />
-              <span>INTELLIGENCE<br />IN MOTION</span>
+            <div className="portrait-frame">
+              <div className="portrait-grid" aria-hidden="true" />
+              <div className="portrait-monogram" aria-label="Profile portrait pending">AB<span>.</span></div>
+              <div className="portrait-meta"><span>AKASH BADHAUTIYA</span><span>AI / ML</span></div>
             </div>
-
-            <div className="float-card card-a">
-              <span className="tiny-dot" /> LLMs & AGENTS
+            <div className="portrait-note">
+              <GraduationCap size={21} />
+              <div><strong>IIT Kharagpur</strong><small>M.Tech · Artificial Intelligence</small></div>
             </div>
-            <div className="float-card card-b">01 <span>BUILD</span></div>
-            <div className="float-card card-c">ML <span>RESEARCH</span></div>
-            <div className="art-caption">THINK · BUILD · ITERATE</div>
           </div>
 
           <a className="scroll-cue" href="#about">
@@ -215,7 +211,7 @@ function App() {
           <SectionHead
             number="01"
             eyebrow="A LITTLE ABOUT ME"
-            title="Curiosity, meet engineering."
+            title="Research-minded. Engineering-led."
           />
 
           <div className="about-grid">
@@ -263,11 +259,6 @@ function App() {
                 <small>LLMs · Agentic AI · Machine Learning</small>
               </div>
 
-              <div>
-                <span className="fact-label">MILESTONE</span>
-                <strong>GATE 2024 · 98.2 percentile</strong>
-                <small>Computer Science and Information Technology</small>
-              </div>
             </div>
           </div>
         </section>
@@ -278,7 +269,7 @@ function App() {
             <SectionHead
               number="02"
               eyebrow="WHERE I'VE WORKED"
-              title="Experience that compounds."
+              title="Professional experience."
             />
 
             <div className="timeline">
@@ -339,23 +330,7 @@ function App() {
                 </div>
               </article>
 
-              <article className="timeline-item">
-                <div className="timeline-date">JAN 2026 — PRESENT</div>
-                <div className="timeline-marker" />
 
-                <div className="timeline-content">
-                  <h3>Graduate Teaching Assistant · AI20001</h3>
-                  <p className="company">
-                    IIT Kharagpur <span>· Essentials of Machine Learning</span>
-                  </p>
-
-                  <p className="body-copy">
-                    Mentoring 200+ students through hands-on sessions on
-                    implementing and debugging machine-learning models
-                    in Python.
-                  </p>
-                </div>
-              </article>
             </div>
           </div>
         </section>
@@ -365,7 +340,7 @@ function App() {
           <SectionHead
             number="03"
             eyebrow="SELECTED BUILDS"
-            title="Projects with a purpose."
+            title="Selected AI projects."
           />
 
           <div className="projects-intro">
@@ -399,7 +374,7 @@ function App() {
                   transition={{ delay: i * 0.06 }}
                 >
                   <div className="project-top">
-                    <span>{p.n}</span>
+                    
                     <Icon size={23} strokeWidth={1.5} />
                   </div>
 
@@ -436,7 +411,7 @@ function App() {
             <SectionHead
               number="04"
               eyebrow="MY TOOLKIT"
-              title="Tools are means, not the mission."
+              title="Technical toolkit."
             />
 
             <div className="skills-layout">
@@ -456,7 +431,7 @@ function App() {
           <SectionHead
             number="05"
             eyebrow="RESEARCH & PUBLICATION"
-            title="A foundation in inquiry."
+            title="Research & publications."
           />
 
           <div className="research-card">
@@ -478,14 +453,14 @@ function App() {
               </p>
             </div>
 
-            <span className="research-type">PUBLICATION</span>
+            <a className="text-link research-type" href="https://scholar.google.com/citations?user=E_5Tpc4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <ArrowUpRight size={16} /></a>
           </div>
         </section>
 
         {/* CONTACT */}
         <section className="contact-section" id="contact">
           <div className="wrap contact-wrap">
-            <span className="eyebrow">06 / WHAT'S NEXT?</span>
+            <span className="eyebrow">CONTACT</span>
 
             <h2>
               Have a problem<br />
@@ -501,34 +476,14 @@ function App() {
               Start a conversation <ArrowUpRight size={16} />
             </a>
 
-            <div className="contact-links">
-              <a href="mailto:badhautiyaakash48@gmail.com">
-                <Mail size={16} /> Email
-              </a>
-
-              <a
-                href="https://linkedin.com/in/badhautiyaakash"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <BriefcaseBusiness size={16} /> LinkedIn
-              </a>
-
-              <a
-                href="https://github.com/AkashBadhautiya"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Code2 size={16} /> GitHub
-              </a>
-            </div>
+            <SocialLinks className="contact-links" includeEmail />
           </div>
         </section>
       </main>
 
       <footer className="footer wrap">
         <a className="brand" href="#home">AB<span>.</span></a>
-        <span>DESIGNED & BUILT WITH CURIOSITY</span>
+        
         <span>© {new Date().getFullYear()} AKASH BADHAUTIYA</span>
       </footer>
     </div>
